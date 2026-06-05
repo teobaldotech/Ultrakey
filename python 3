@@ -1,0 +1,10 @@
+import secrets
+import string
+
+def gerar_senha(tamanho):
+    caracteres = string.ascii_letters + string.digits + string.punctuation
+    return ''.join(secrets.choice(caracteres) for _ in range(tamanho))
+
+# Mostrar senhas de diferentes tamanhos
+for tamanho in [6, 8, 10, 12, 16, 20, 24]:
+    print(f"{tamanho} caracteres: {gerar_senha(tamanho)}")
